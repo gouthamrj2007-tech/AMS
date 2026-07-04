@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Management System</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            margin:0;
+            padding:0;
+            background:#f4f4f4;
+        }
+
+        nav{
+            background:#007bff;
+            color:white;
+            padding:15px;
+            text-align:center;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 15px;
+        }
+
+        section{
+            padding:40px;
+        }
+
+        h1,h2{
+            color:#333;
+        }
+
+        .card{
+            background:white;
+            padding:20px;
+            margin-top:20px;
+            border-radius:8px;
+            box-shadow:0 0 5px gray;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+        }
+
+        table,th,td{
+            border:1px solid #ccc;
+        }
+
+        th{
+            background:#007bff;
+            color:white;
+        }
+
+        th,td{
+            padding:10px;
+            text-align:center;
+        }
+
+        button{
+            background:#007bff;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            cursor:pointer;
+            border-radius:5px;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        footer{
+            background:#333;
+            color:white;
+            text-align:center;
+            padding:15px;
+            margin-top:20px;
+        }
+    </style>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+    <!-- Firebase Configuration -->
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDifA0B9qAZbmzMUlpFyctWTm47dkYzRyQ",
+            authDomain: "attendance-management-sy-5317c.firebaseapp.com",
+            databaseURL: "https://attendance-management-sy-5317c-default-rtdb.firebaseio.com",
+            projectId: "attendance-management-sy-5317c",
+            storageBucket: "attendance-management-sy-5317c.firebasestorage.app",
+            messagingSenderId: "771676770395",
+            appId: "1:771676770395:web:72e908fdd99a90988b6f7e"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+    </script>
+
+</head>
+
+<body>
+
+    <nav>
+        <h2>Attendance Management System</h2>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#students">Students</a>
+        <a href="#advisor">Advisor</a>
+        <a href="#developer">Developer</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="home">
+        <h1>Smart Attendance Management System</h1>
+        <p>
+            This project automates attendance using RFID technology,
+            reduces manual work, and improves accuracy.
+        </p>
+        <button onclick="alert('Welcome to Attendance Management System')">
+            Learn More
+        </button>
+    </section>
+
+    <section id="features">
+        <h2>Project Features</h2>
+        <div class="card">
+            <ul>
+                <li>RFID Based Attendance</li>
+                <li>Automatic Attendance Calculation</li>
+                <li>Student Attendance Tracking</li>
+                <li>Attendance Percentage Monitoring</li>
+                <li>Faculty Dashboard</li>
+                <li>Report Generation</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="students">
+        <h2>Student Attendance Record</h2>
+
+        <table>
+            <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Attendance %</th>
+                <th>Status</th>
+            </tr>
+            <tr>
+                <td>22ECE001</td>
+                <td>Goutham RJ</td>
+                <td>87%</td>
+                <td>Good</td>
+            </tr>
+            <tr>
+                <td>22ECE002</td>
+                <td>Priya S</td>
+                <td>79%</td>
+                <td>Good</td>
+            </tr>
+            <tr>
+                <td>22ECE003</td>
+                <td>Arjun K</td>
+                <td>58%</td>
+                <td>Low</td>
+            </tr>
+        </table>
+    </section>
+
+    <section id="advisor">
+        <h2>Class Advisor</h2>
+        <div class="card">
+            <p><strong>Name:</strong> Mr. Rajeshkumar</p>
+            <p><strong>Department:</strong> ECE</p>
+            <p><strong>Section:</strong> II Year ECE - Section B</p>
+            <p>Responsible for monitoring and reports.</p>
+        </div>
+    </section>
+
+    <section id="developer">
+        <h2>Developer Details</h2>
+        <div class="card">
+            <p><strong>Name:</strong> Goutham RJ</p>
+            <p><strong>Roll Number:</strong> 22ECE001</p>
+            <p><strong>Department:</strong> ECE</p>
+            <p><strong>Project:</strong> Attendance Management System</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Information</h2>
+        <div class="card">
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Enter Your Name" required style="width:100%;padding:10px;"><br><br>
+                <input type="email" id="email" placeholder="Enter Your Email" required style="width:100%;padding:10px;"><br><br>
+                <textarea id="message" placeholder="Enter Message" rows="5" required style="width:100%;padding:10px;"></textarea><br><br>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>Attendance Management System | Developed by Goutham RJ</p>
+    </footer>
+
+    <!-- 🔥 FIXED SCRIPT (ONLY ERROR CORRECTED) -->
+    <script>
+        document.getElementById("contactForm").addEventListener("submit", function(e){
+            e.preventDefault();
+
+            const nameValue = document.getElementById("name").value;
+            const emailValue = document.getElementById("email").value;
+            const messageValue = document.getElementById("message").value;
+
+            database.ref("contacts").push({
+                name: nameValue,
+                email: emailValue,
+                message: messageValue
+            })
+            .then(() => {
+                alert("Message sent successfully!");
+                document.getElementById("contactForm").reset();
+            })
+            .catch((error) => {
+                alert("Error: " + error.message);
+            });
+        });
+    </script>
+
+</body>
+</html>
